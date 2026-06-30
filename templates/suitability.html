@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Crop Suitability{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Suitability" %}
+{% set title = "Crop Suitability Assessment" %}
+{% set subtitle = "Scenario 2 — Check whether your conditions are suitable for a specific crop and understand productivity potential." %}
+{% include "partials/page_header.html" %}
+
+<div class="page-layout">
+  <form id="suitability-form" class="input-form card" novalidate>
+    <h2>Conditions & Target Crop</h2>
+    <div class="form-group full-width">
+      <label for="crop">Select Crop</label>
+      <select id="crop" name="crop" required>
+        <option value="">Choose a crop...</option>
+        {% for crop in crops %}
+        <option value="{{ crop }}" {% if selected_crop == crop %}selected{% endif %}>{{ crop | title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% include "partials/soil_form.html" %}
+    <button type="submit" class="btn btn-primary btn-block" id="suitability-btn">
+      <span class="btn-text">Assess Suitability</span>
+    </button>
+  </form>
+
+  <div id="suitability-results" class="results-panel card hidden" aria-live="polite">
+    <h2>Suitability Report</h2>
+    <div id="suitability-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Evaluating crop compatibility...</p>
+    </div>
+    <div id="suitability-empty" class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <p>Select a crop and enter your field conditions to generate a suitability report.</p>
+    </div>
+    <div id="suitability-summary"></div>
+    <div id="parameter-breakdown"></div>
+    <div id="suitability-insights"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/suitability.js') }}"></script>
+{% endblock %}

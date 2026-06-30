@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "About" %}
+{% set title = "About OptiCrop" %}
+{% set subtitle = "Smart Agricultural Production Optimization Engine — revolutionizing farming with data-driven intelligence." %}
+{% include "partials/page_header.html" %}
+
+<section class="about-content">
+  <article class="card about-block">
+    <h2>Project Vision</h2>
+    <p>
+      OptiCrop is an advanced software system that utilizes data-driven insights to optimize agricultural production
+      for different crops. By integrating key environmental factors — Nitrogen (N), Phosphorous (P), Potassium (K),
+      soil temperature, humidity, pH, and rainfall — OptiCrop provides intelligent recommendations to farmers for
+      maximizing yields and resource efficiency.
+    </p>
+    <p>
+      The knowledge gained through OptiCrop can be utilized by agricultural researchers, policymakers, and
+      stakeholders to advance understanding of crop-environment interactions and inform evidence-based agricultural strategies.
+    </p>
+  </article>
+
+  <article class="card about-block">
+    <h2>Three Core Scenarios</h2>
+    <div class="scenario-list">
+      <div class="scenario-item">
+        <span class="scenario-num">01</span>
+        <div>
+          <h3>Smart Crop Recommendation for Farmers</h3>
+          <p>A farmer enters soil and environmental details. The system analyzes the data and recommends the most suitable crop for maximum yield and better farming efficiency.</p>
+        </div>
+      </div>
+      <div class="scenario-item">
+        <span class="scenario-num">02</span>
+        <div>
+          <h3>Crop Suitability and Environmental Assessment</h3>
+          <p>Users evaluate whether current soil and climate conditions are suitable for a particular crop, with compatibility scores and productivity potential.</p>
+        </div>
+      </div>
+      <div class="scenario-item">
+        <span class="scenario-num">03</span>
+        <div>
+          <h3>Agricultural Research and Policy Planning</h3>
+          <p>Researchers and policymakers analyze crop-environment relationships, identify production patterns, and make data-driven decisions for sustainable farming.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card about-block">
+    <h2>Technology Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item"><strong>Flask</strong><span>Web Framework</span></div>
+      <div class="tech-item"><strong>Scikit-learn</strong><span>Machine Learning</span></div>
+      <div class="tech-item"><strong>Pandas</strong><span>Data Processing</span></div>
+      <div class="tech-item"><strong>NumPy</strong><span>Numerical Computing</span></div>
+      <div class="tech-item"><strong>Matplotlib</strong><span>Visualizations</span></div>
+      <div class="tech-item"><strong>Seaborn</strong><span>Statistical Charts</span></div>
+      <div class="tech-item"><strong>SciPy</strong><span>Scientific Analysis</span></div>
+      <div class="tech-item"><strong>Random Forest</strong><span>Classification Model</span></div>
+    </div>
+  </article>
+
+  <article class="card about-block">
+    <h2>Dataset</h2>
+    <p>
+      OptiCrop is trained on a comprehensive crop recommendation dataset containing <strong>2,200 samples</strong>
+      across <strong>22 crop types</strong>. Each record includes NPK fertilizer levels, temperature, humidity,
+      soil pH, rainfall, and the corresponding optimal crop label.
+    </p>
+    <ul class="crop-list-inline">
+      {% for crop in crops %}
+      <li>{{ crop | title }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}

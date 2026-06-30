@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">Smart Agricultural Production Optimization</span>
+    <h1>OptiCrop</h1>
+    <p class="hero-subtitle">
+      Data-driven crop recommendations powered by machine learning.
+      Optimize yields, improve resource efficiency, and support sustainable farming.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('recommend_page') }}" class="btn btn-primary">Get Crop Recommendation</a>
+      <a href="{{ url_for('suitability_page') }}" class="btn btn-secondary">Check Crop Suitability</a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Open Dashboard</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card">
+      <span class="stat-number">22</span>
+      <span class="stat-label">Crop Types</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">2,200+</span>
+      <span class="stat-label">Data Points</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Environmental Factors</span>
+    </div>
+  </div>
+</section>
+
+<section class="scenarios">
+  <h2>Three Powerful Scenarios</h2>
+  <div class="scenario-grid">
+    <article class="scenario-card">
+      <div class="scenario-icon">🌱</div>
+      <h3>Scenario 1: Smart Crop Recommendation</h3>
+      <p>Enter soil NPK levels, temperature, humidity, pH, and rainfall. The ML engine recommends the most suitable crop for maximum yield.</p>
+      <a href="{{ url_for('recommend_page') }}" class="card-link">Try it →</a>
+    </article>
+    <article class="scenario-card">
+      <div class="scenario-icon">🔍</div>
+      <h3>Scenario 2: Suitability Assessment</h3>
+      <p>Evaluate whether your current soil and climate conditions are suitable for a specific crop. Get compatibility scores and productivity insights.</p>
+      <a href="{{ url_for('suitability_page') }}" class="card-link">Try it →</a>
+    </article>
+    <article class="scenario-card">
+      <div class="scenario-icon">📊</div>
+      <h3>Scenario 3: Research & Policy</h3>
+      <p>Analyze crop-environment relationships, identify patterns, and make data-driven decisions for sustainable agricultural strategies.</p>
+      <a href="{{ url_for('research_page') }}" class="card-link">Explore →</a>
+    </article>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Environmental Factors Analyzed</h2>
+  <div class="factor-grid">
+    <div class="factor-item"><strong>N</strong> Nitrogen</div>
+    <div class="factor-item"><strong>P</strong> Phosphorus</div>
+    <div class="factor-item"><strong>K</strong> Potassium</div>
+    <div class="factor-item"><strong>°C</strong> Temperature</div>
+    <div class="factor-item"><strong>%</strong> Humidity</div>
+    <div class="factor-item"><strong>pH</strong> Soil Acidity</div>
+    <div class="factor-item"><strong>mm</strong> Rainfall</div>
+  </div>
+</section>
+
+<section class="home-cta card">
+  <h2>Explore the Full Platform</h2>
+  <div class="home-links">
+    <a href="{{ url_for('crops_page') }}" class="home-link-card">
+      <span>🌾</span>
+      <strong>Crop Catalog</strong>
+      <small>22 crops with ideal ranges</small>
+    </a>
+    <a href="{{ url_for('how_it_works') }}" class="home-link-card">
+      <span>⚙️</span>
+      <strong>How It Works</strong>
+      <small>ML pipeline explained</small>
+    </a>
+    <a href="{{ url_for('about_page') }}" class="home-link-card">
+      <span>📖</span>
+      <strong>About Project</strong>
+      <small>Vision & technology</small>
+    </a>
+  </div>
+</section>
+{% endblock %}

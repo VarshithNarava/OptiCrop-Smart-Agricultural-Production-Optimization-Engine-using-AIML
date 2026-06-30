@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}How It Works{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "How It Works" %}
+{% set title = "How OptiCrop Works" %}
+{% set subtitle = "From soil data to intelligent crop recommendations — understand the ML pipeline behind the platform." %}
+{% include "partials/page_header.html" %}
+
+<section class="pipeline-section">
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <div class="step-number">1</div>
+      <div class="step-content card">
+        <h3>Data Collection</h3>
+        <p>Farmers or researchers input seven key parameters:</p>
+        <ul>
+          <li><strong>N, P, K</strong> — Soil nutrient levels (kg/ha)</li>
+          <li><strong>Temperature</strong> — Ambient temperature (°C)</li>
+          <li><strong>Humidity</strong> — Relative humidity (%)</li>
+          <li><strong>pH</strong> — Soil acidity/alkalinity</li>
+          <li><strong>Rainfall</strong> — Precipitation (mm)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-number">2</div>
+      <div class="step-content card">
+        <h3>Data Preprocessing</h3>
+        <p>Input values are standardized using <code>StandardScaler</code> to normalize feature scales, ensuring the model treats all environmental factors equally during prediction.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-number">3</div>
+      <div class="step-content card">
+        <h3>Machine Learning Prediction</h3>
+        <p>A <strong>Random Forest Classifier</strong> (200 trees) analyzes the processed data and predicts the most suitable crop with confidence scores for all 22 crop classes.</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-number">4</div>
+      <div class="step-content card">
+        <h3>Suitability Scoring</h3>
+        <p>For crop-specific assessment, OptiCrop compares inputs against historical crop profiles using z-score analysis, combining environmental fit (60%) with ML confidence (40%).</p>
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="step-number">5</div>
+      <div class="step-content card">
+        <h3>Insights & Recommendations</h3>
+        <p>Results include crop recommendations, suitability ratings, parameter breakdowns, productivity potential, and research-grade analytics for policy planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ml-metrics card">
+  <h2>Model Performance</h2>
+  <div class="metrics-grid">
+    <div class="metric-item">
+      <span class="metric-value">99.5%</span>
+      <span class="metric-label">Test Accuracy</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-value">22</span>
+      <span class="metric-label">Crop Classes</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-value">2,200</span>
+      <span class="metric-label">Training Samples</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-value">80/20</span>
+      <span class="metric-label">Train/Test Split</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section card">
+  <h2>Ready to try it?</h2>
+  <p>Enter your field conditions and get instant crop recommendations.</p>
+  <div class="hero-actions">
+    <a href="{{ url_for('recommend_page') }}" class="btn btn-primary">Get Recommendation</a>
+    <a href="{{ url_for('suitability_page') }}" class="btn btn-secondary">Check Suitability</a>
+  </div>
+</section>
+{% endblock %}

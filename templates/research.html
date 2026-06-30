@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Research Hub{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Research" %}
+{% set title = "Agricultural Research & Policy Hub" %}
+{% set subtitle = "Scenario 3 — Analyze crop-environment relationships and identify patterns for data-driven agricultural strategies." %}
+{% include "partials/page_header.html" %}
+
+<section class="research-stats">
+  <div class="stat-card-lg">
+    <span class="stat-number">{{ summary.total_samples }}</span>
+    <span class="stat-label">Total Samples</span>
+  </div>
+  <div class="stat-card-lg">
+    <span class="stat-number">{{ summary.total_crops }}</span>
+    <span class="stat-label">Crop Varieties</span>
+  </div>
+  <div class="stat-card-lg">
+    <span class="stat-number">7</span>
+    <span class="stat-label">Features Analyzed</span>
+  </div>
+</section>
+
+<section class="charts-section card">
+  <h2>Visual Analytics</h2>
+  <p class="section-desc">Charts generated using Matplotlib and Seaborn from the crop recommendation dataset.</p>
+  <div class="charts-grid">
+    <figure class="chart-card">
+      <figcaption><h3>Crop Distribution</h3></figcaption>
+      <img src="data:image/png;base64,{{ charts.crop_distribution }}" alt="Bar chart showing crop distribution across the dataset">
+    </figure>
+    <figure class="chart-card">
+      <figcaption><h3>Environmental Correlations</h3></figcaption>
+      <img src="data:image/png;base64,{{ charts.correlation_heatmap }}" alt="Heatmap of correlations between environmental factors">
+    </figure>
+    <figure class="chart-card wide">
+      <figcaption><h3>NPK & Climate Analysis</h3></figcaption>
+      <img src="data:image/png;base64,{{ charts.npk_climate_analysis }}" alt="Box plots of NPK levels and climate scatter plot by crop">
+    </figure>
+    <figure class="chart-card wide">
+      <figcaption><h3>Climate Conditions by Crop</h3></figcaption>
+      <img src="data:image/png;base64,{{ charts.climate_by_crop }}" alt="Bar chart of average temperature, humidity, and rainfall by crop">
+    </figure>
+  </div>
+</section>
+
+<section class="insights-section">
+  <div class="card">
+    <h2>NPK Demand Insights</h2>
+    <div class="insight-grid">
+      {% for item in insights %}
+      <div class="insight-card">
+        <h4>{{ item.nutrient }} — Nutrient Analysis</h4>
+        <p><strong>Highest demand:</strong> {{ item.highest_demand_crop | title }} ({{ item.highest_mean }})</p>
+        <p><strong>Lowest demand:</strong> {{ item.lowest_demand_crop | title }} ({{ item.lowest_mean }})</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="policy-section card">
+  <h2>Sustainability & Policy Recommendations</h2>
+  <div class="policy-grid">
+    {% for rec in recommendations %}
+    <article class="policy-card">
+      <span class="policy-category">{{ rec.category }}</span>
+      <h3>{{ rec.title }}</h3>
+      <p>{{ rec.detail }}</p>
+      <div class="crop-tags">
+        {% for crop in rec.crops %}
+        <span class="tag">{{ crop | title }}</span>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="data-section card">
+  <h2>Dataset Feature Statistics</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Mean</th>
+          <th scope="col">Std Dev</th>
+          <th scope="col">Min</th>
+          <th scope="col">Max</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for feature, stats in summary.feature_stats.items() %}
+        <tr>
+          <td><strong>{{ feature }}</strong></td>
+          <td>{{ stats.mean }}</td>
+          <td>{{ stats.std }}</td>
+          <td>{{ stats.min }}</td>
+          <td>{{ stats.max }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

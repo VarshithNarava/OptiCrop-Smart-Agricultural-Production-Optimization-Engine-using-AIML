@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Dashboard" %}
+{% set title = "OptiCrop Dashboard" %}
+{% set subtitle = "Your central hub for smart agricultural decisions — access all tools and insights in one place." %}
+{% include "partials/page_header.html" %}
+
+<section class="dashboard-grid">
+  <a href="{{ url_for('recommend_page') }}" class="dash-card dash-card-primary">
+    <div class="dash-icon">🌱</div>
+    <h2>Crop Recommendation</h2>
+    <p>Scenario 1 — Enter soil & climate data to get the best crop for your field.</p>
+    <span class="dash-cta">Get Recommendation →</span>
+  </a>
+
+  <a href="{{ url_for('suitability_page') }}" class="dash-card">
+    <div class="dash-icon">🔍</div>
+    <h2>Suitability Assessment</h2>
+    <p>Scenario 2 — Check if your land is suitable for a specific crop.</p>
+    <span class="dash-cta">Assess Crop →</span>
+  </a>
+
+  <a href="{{ url_for('research_page') }}" class="dash-card">
+    <div class="dash-icon">📊</div>
+    <h2>Research Hub</h2>
+    <p>Scenario 3 — Analytics, charts, and policy insights for researchers.</p>
+    <span class="dash-cta">View Analytics →</span>
+  </a>
+
+  <a href="{{ url_for('crops_page') }}" class="dash-card">
+    <div class="dash-icon">🌾</div>
+    <h2>Crop Catalog</h2>
+    <p>Browse all 22 supported crops with ideal environmental ranges.</p>
+    <span class="dash-cta">Browse Crops →</span>
+  </a>
+</section>
+
+<section class="dashboard-stats card">
+  <h2>Platform Overview</h2>
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num">{{ stats.total_crops }}</span>
+      <span class="stat-txt">Crop Types</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">{{ stats.total_samples }}</span>
+      <span class="stat-txt">Training Samples</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">99.5%</span>
+      <span class="stat-txt">Model Accuracy</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">7</span>
+      <span class="stat-txt">Input Parameters</span>
+    </div>
+  </div>
+</section>
+
+<section class="quick-start card">
+  <h2>Quick Start Guide</h2>
+  <ol class="steps-list">
+    <li><strong>Gather data</strong> — Collect N, P, K levels, temperature, humidity, pH, and rainfall for your field.</li>
+    <li><strong>Get recommendation</strong> — Use the Crop Recommendation tool to find the best crop.</li>
+    <li><strong>Validate choice</strong> — Run Suitability Assessment on your preferred crop.</li>
+    <li><strong>Explore insights</strong> — Visit Research Hub for data-driven policy decisions.</li>
+  </ol>
+</section>
+{% endblock %}

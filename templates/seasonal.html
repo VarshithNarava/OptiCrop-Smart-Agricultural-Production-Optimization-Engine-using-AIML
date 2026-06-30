@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Seasonal Crops{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Seasonal Crops" %}
+{% set title = "Seasonal Crop Extraction" %}
+{% set subtitle = "Browse crops by agricultural season and get season-aware recommendations based on your field conditions." %}
+{% include "partials/page_header.html" %}
+
+<div class="season-tabs card">
+  <h2>Crops by Season</h2>
+  <div class="tab-buttons" role="tablist">
+    {% for key, data in seasons.items() %}
+    <button class="tab-btn {% if loop.first %}active{% endif %}" data-season="{{ key }}" role="tab">
+      {{ data.info.name }}
+    </button>
+    {% endfor %}
+  </div>
+
+  {% for key, data in seasons.items() %}
+  <div class="season-panel {% if loop.first %}active{% endif %}" data-season-panel="{{ key }}">
+    <div class="season-meta">
+      <span class="season-months">{{ data.info.months }}</span>
+      <p>{{ data.info.description }}</p>
+      <div class="season-env-ranges">
+        <span>Temp: {{ data.info.temp_range[0] }}–{{ data.info.temp_range[1] }}°C</span>
+        <span>Rainfall: {{ data.info.rainfall_range[0] }}–{{ data.info.rainfall_range[1] }} mm</span>
+        <span>Humidity: {{ data.info.humidity_range[0] }}–{{ data.info.humidity_range[1] }}%</span>
+      </div>
+    </div>
+    <div class="season-crop-grid">
+      {% for crop in data.crops %}
+      <a href="{{ url_for('suitability_page') }}?crop={{ crop }}" class="season-crop-chip">{{ crop | title }}</a>
+      {% endfor %}
+    </div>
+    <p class="season-count">{{ data.count }} crops in this season</p>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="page-layout">
+  <form id="seasonal-form" class="input-form card" novalidate>
+    <h2>Season-Aware Recommendation</h2>
+    <p class="form-hint">Enter field conditions to infer the season and get crops suited to that growing period.</p>
+    {% include "partials/soil_form.html" %}
+    <button type="submit" class="btn btn-primary btn-block" id="seasonal-btn">
+      <span class="btn-text">Extract Seasonal Crops</span>
+    </button>
+  </form>
+
+  <div id="seasonal-results" class="results-panel card hidden" aria-live="polite">
+    <h2>Seasonal Results</h2>
+    <div id="seasonal-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Analyzing seasonal suitability...</p>
+    </div>
+    <div id="seasonal-empty" class="empty-state">
+      <div class="empty-icon">🌦️</div>
+      <p>Submit your soil and climate data to see season-inferred crop recommendations.</p>
+    </div>
+    <div id="seasonal-output" class="hidden"></div>
+  </div>
+</div>
+
+{% if profiles %}
+<section class="card season-profiles">
+  <h2>Dataset Season Profiles</h2>
+  <p class="form-hint">Average environmental conditions for crops grouped by season in the training data.</p>
+  <div class="profile-grid">
+    {% for season, profile in profiles.items() %}
+    <article class="profile-card">
+      <h3>{{ profile.info.name }}</h3>
+      <p>{{ profile.sample_count }} samples · {{ profile.crop_count }} crops</p>
+      <ul class="profile-stats">
+        <li>Temp: {{ profile.averages.temperature }}°C</li>
+        <li>Humidity: {{ profile.averages.humidity }}%</li>
+        <li>Rainfall: {{ profile.averages.rainfall }} mm</li>
+        <li>pH: {{ profile.averages.ph }}</li>
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/seasonal.js') }}"></script>
+{% endblock %}

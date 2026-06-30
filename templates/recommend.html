@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendation{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Crop Recommendation" %}
+{% set title = "Smart Crop Recommendation" %}
+{% set subtitle = "Scenario 1 — Enter your soil and environmental conditions to get AI-powered crop recommendations." %}
+{% include "partials/page_header.html" %}
+
+<div class="page-layout">
+  <form id="recommend-form" class="input-form card" novalidate>
+    <h2>Soil & Environment Inputs</h2>
+    {% include "partials/soil_form.html" %}
+    <button type="submit" class="btn btn-primary btn-block" id="recommend-btn">
+      <span class="btn-text">Analyze & Recommend Crop</span>
+    </button>
+  </form>
+
+  <div id="recommend-results" class="results-panel card hidden" aria-live="polite">
+    <h2>Recommendation Results</h2>
+    <div id="recommend-loading" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Analyzing your field conditions...</p>
+    </div>
+    <div id="recommend-empty" class="empty-state">
+      <div class="empty-icon">🌱</div>
+      <p>Enter your soil and climate data, then click <strong>Analyze & Recommend Crop</strong> to see results here.</p>
+    </div>
+    <div id="primary-result" class="primary-result hidden"></div>
+    <div id="top-crops" class="top-crops-list hidden"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recommend.js') }}"></script>
+{% endblock %}

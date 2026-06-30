@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Crop Catalog{% endblock %}
+
+{% block content %}
+{% set breadcrumb = "Crops" %}
+{% set title = "Crop Catalog" %}
+{% set subtitle = "Browse all 22 crops supported by OptiCrop with their ideal soil and climate conditions." %}
+{% include "partials/page_header.html" %}
+
+<section class="crop-search card">
+  <label for="crop-search">Search crops</label>
+  <input type="search" id="crop-search" placeholder="Type to filter crops (e.g. rice, maize, cotton)...">
+</section>
+
+<section class="crop-catalog">
+  {% for crop, profile in profiles.items() %}
+  <article class="crop-card" data-crop="{{ crop }}">
+    <header class="crop-card-header">
+      <h2>{{ crop | title }}</h2>
+      <span class="crop-samples">{{ profile.count }} samples</span>
+    </header>
+    <div class="crop-params">
+      <div class="crop-param">
+        <span class="param-label">N (Nitrogen)</span>
+        <span class="param-val">{{ profile.N.mean | round(1) }}</span>
+        <span class="param-range">{{ profile.N.min | round(0) }}–{{ profile.N.max | round(0) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">P (Phosphorus)</span>
+        <span class="param-val">{{ profile.P.mean | round(1) }}</span>
+        <span class="param-range">{{ profile.P.min | round(0) }}–{{ profile.P.max | round(0) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">K (Potassium)</span>
+        <span class="param-val">{{ profile.K.mean | round(1) }}</span>
+        <span class="param-range">{{ profile.K.min | round(0) }}–{{ profile.K.max | round(0) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">Temperature</span>
+        <span class="param-val">{{ profile.temperature.mean | round(1) }}°C</span>
+        <span class="param-range">{{ profile.temperature.min | round(1) }}–{{ profile.temperature.max | round(1) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">Humidity</span>
+        <span class="param-val">{{ profile.humidity.mean | round(1) }}%</span>
+        <span class="param-range">{{ profile.humidity.min | round(1) }}–{{ profile.humidity.max | round(1) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">pH</span>
+        <span class="param-val">{{ profile.ph.mean | round(2) }}</span>
+        <span class="param-range">{{ profile.ph.min | round(1) }}–{{ profile.ph.max | round(1) }}</span>
+      </div>
+      <div class="crop-param">
+        <span class="param-label">Rainfall</span>
+        <span class="param-val">{{ profile.rainfall.mean | round(1) }} mm</span>
+        <span class="param-range">{{ profile.rainfall.min | round(0) }}–{{ profile.rainfall.max | round(0) }}</span>
+      </div>
+    </div>
+    <footer class="crop-card-footer">
+      <a href="{{ url_for('suitability_page') }}?crop={{ crop }}" class="btn btn-secondary btn-sm">Check Suitability</a>
+    </footer>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/crops.js') }}"></script>
+{% endblock %}

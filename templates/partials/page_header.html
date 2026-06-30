@@ -1,0 +1,11 @@
+<section class="page-header">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ url_for('index') }}">Home</a>
+    <span class="breadcrumb-sep">/</span>
+    <span class="breadcrumb-current">{{ breadcrumb }}</span>
+  </nav>
+  <h1>{{ title }}</h1>
+  {% if subtitle %}
+  <p class="page-subtitle">{{ subtitle }}</p>
+  {% endif %}
+</section>
