@@ -1,0 +1,2 @@
+# OptiCrop-Smart-Agricultural-Production-Optimization-Engine-using-AIML
+The Smart Agricultural Production Optimization Engine (OptiCrop) is a data-driven system that recommends suitable crops using soil nutrients (N, P, K), temperature, humidity, pH, and rainfall. It helps farmers improve yield, assess crop suitability, optimize resources, and supports researchers and policymakers in promoting sustainable agriculture.
